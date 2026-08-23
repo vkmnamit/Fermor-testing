@@ -9,8 +9,7 @@ import {
 } from "framer-motion";
 
 // ─── local images from src/public ────────────────────────────────────────────
-import heroImg from "@/public/hero.jpg";
-import heroImg2 from "@/public/hero2.jpg";
+import heroImg2 from "@/public/hero2.jpeg";
 import notebookImg from "@/public/notebook.jpg";
 import writingImg from "@/public/writing.jpg";
 import morningImg from "@/public/morning.jpg";
@@ -274,7 +273,7 @@ function Hero() {
     <section id="top" ref={ref} className="relative h-screen min-h-[720px] w-full overflow-hidden">
       {/* parallax image — moves slower than the text */}
       <motion.div className="absolute inset-0 -top-[5%] h-[114%]" style={{ y: imgOff }}>
-        <img src={IMG.hero} alt="" className="w-full h-full object-cover object-[60%_18%]" />
+        <img src={IMG.hero} alt="" className="w-full h-full object-cover object-center" />
         {/* minimal flat overlays for legibility — kept away from pure gradients */}
         <div className="absolute inset-0 bg-black/20" />
         <div className="absolute inset-x-0 bottom-0 bg-black/70 h-1/2" />
