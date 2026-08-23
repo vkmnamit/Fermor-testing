@@ -10,6 +10,7 @@ import {
 
 // ─── local images from src/public ────────────────────────────────────────────
 import heroImg from "@/public/hero.jpg";
+import heroImg2 from "@/public/hero2.jpg";
 import notebookImg from "@/public/notebook.jpg";
 import writingImg from "@/public/writing.jpg";
 import morningImg from "@/public/morning.jpg";
@@ -19,7 +20,7 @@ const EASE = [0.16, 1, 0.3, 1] as [number, number, number, number];
 const SNAP = [0.25, 0.1, 0.25, 1] as [number, number, number, number];
 
 const IMG = {
-  hero: heroImg,
+  hero: heroImg2,
   notebook: notebookImg,
   writing: writingImg,
   morning: morningImg,
@@ -117,17 +118,15 @@ function Nav() {
 
   return (
     <nav
-      className={`fixed top-0 left-0 right-0 z-[90] flex items-center justify-between px-6 sm:px-10 h-16 border-b transition-colors duration-500 ${
-        scrolled
-          ? "bg-white/95 backdrop-blur-xl border-[#ece8e2] shadow-[0_1px_0_rgba(0,0,0,0.05)]"
-          : "bg-transparent border-transparent"
-      }`}
+      className={`fixed top-0 left-0 right-0 z-[90] flex items-center justify-between px-6 sm:px-10 h-16 border-b transition-colors duration-500 ${scrolled
+        ? "bg-white/95 backdrop-blur-xl border-[#ece8e2] shadow-[0_1px_0_rgba(0,0,0,0.05)]"
+        : "bg-transparent border-transparent"
+        }`}
     >
       <a
         href="#top"
-        className={`font-display text-3xl italic tracking-[0.16em] uppercase font-[600] transition-colors duration-300 ${
-          scrolled ? "text-black" : "text-white"
-        }`}
+        className={`font-display text-3xl italic tracking-[0.16em] uppercase font-[600] transition-colors duration-300 ${scrolled ? "text-black" : "text-white"
+          }`}
       >
         Fermor
       </a>
@@ -153,11 +152,10 @@ function Nav() {
       <div className="hidden md:block">
         <a
           href="#waitlist"
-          className={`text-sm font-[600] tracking-[0.08em] uppercase px-5 py-2.5 border transition-all duration-300 ${
-            scrolled
-              ? "border-black text-black hover:bg-black hover:text-white"
-              : "border-white text-white hover:bg-white hover:text-black"
-          }`}
+          className={`text-sm font-[600] tracking-[0.08em] uppercase px-5 py-2.5 border transition-all duration-300 ${scrolled
+            ? "border-black text-black hover:bg-black hover:text-white"
+            : "border-white text-white hover:bg-white hover:text-black"
+            }`}
         >
           Start today
         </a>
@@ -246,19 +244,17 @@ function WaitlistInput({ dark = false }: { dark?: boolean }) {
         value={email}
         onChange={(e) => setEmail(e.target.value)}
         placeholder="Enter your email"
-        className={`flex-1 min-w-0 px-5 py-3.5 text-sm font-[400] outline-none border transition-colors ${
-          dark
-            ? "bg-transparent border-white/30 text-white placeholder:text-white/40 focus:border-white/60"
-            : "bg-transparent border-black/30 text-black placeholder:text-black/40 focus:border-black"
-        }`}
+        className={`flex-1 min-w-0 px-5 py-3.5 text-sm font-[400] outline-none border transition-colors ${dark
+          ? "bg-transparent border-white/30 text-white placeholder:text-white/40 focus:border-white/60"
+          : "bg-transparent border-black/30 text-black placeholder:text-black/40 focus:border-black"
+          }`}
       />
       <button
         type="submit"
-        className={`px-7 py-3.5 text-sm font-[600] tracking-[0.08em] uppercase transition-all duration-300 ${
-          dark
-            ? "bg-[#e34b2f] text-white hover:bg-white hover:text-black"
-            : "bg-black text-white hover:bg-[#e34b2f]"
-        }`}
+        className={`px-7 py-3.5 text-sm font-[600] tracking-[0.08em] uppercase transition-all duration-300 ${dark
+          ? "bg-[#e34b2f] text-white hover:bg-white hover:text-black"
+          : "bg-black text-white hover:bg-[#e34b2f]"
+          }`}
       >
         Join
       </button>
@@ -480,26 +476,23 @@ function Index() {
                 onMouseEnter={() => setHover(i)}
                 onMouseLeave={() => setHover(null)}
                 onClick={() => choose(i)}
-                className={`group cursor-pointer border-b border-white/12 py-4 transition-colors duration-300 ${
-                  isActive ? "text-white" : "text-neutral-500 hover:text-white"
-                }`}
+                className={`group cursor-pointer border-b border-white/12 py-4 transition-colors duration-300 ${isActive ? "text-white" : "text-neutral-500 hover:text-white"
+                  }`}
               >
                 <span className="flex items-center gap-5">
                   <span className={`font-mono text-xs ${isActive ? "text-[#e34b2f]" : "text-neutral-600"}`}>
                     {s.num}
                   </span>
                   <span
-                    className={`font-display text-3xl md:text-5xl italic tracking-[-0.01em] transition-transform duration-300 ${
-                      isActive ? "translate-x-2" : ""
-                    }`}
+                    className={`font-display text-3xl md:text-5xl italic tracking-[-0.01em] transition-transform duration-300 ${isActive ? "translate-x-2" : ""
+                      }`}
                   >
                     {s.title}
                     <span className="text-[#e34b2f]/70"> {s.cat}</span>
                   </span>
                   <span
-                    className={`ml-auto text-[#e34b2f] transition-opacity duration-200 ${
-                      isActive ? "opacity-100" : "opacity-0 group-hover:opacity-60"
-                    }`}
+                    className={`ml-auto text-[#e34b2f] transition-opacity duration-200 ${isActive ? "opacity-100" : "opacity-0 group-hover:opacity-60"
+                      }`}
                   >
                     →
                   </span>
