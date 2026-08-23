@@ -91,20 +91,6 @@ function InView({
 // ─── Nav ─────────────────────────────────────────────────────────────────────
 function Nav() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => {
-      const y =
-        document.documentElement.scrollTop ??
-        document.body.scrollTop ??
-        (window.scrollY || 0);
-      setScrolled(y > window.innerHeight * 0.7);
-    };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
 
   const links = [
     { label: "Index", href: "#index" },
@@ -113,19 +99,14 @@ function Nav() {
     { label: "Contact", href: "#waitlist" },
   ];
 
-  const navText = scrolled ? "text-neutral-700 hover:text-black" : "text-white/85 hover:text-white";
-
   return (
     <nav
-      className={`fixed top-0 left-0 right-0 z-[90] flex items-center justify-between px-6 sm:px-10 h-16 border-b transition-colors duration-500 ${scrolled
-        ? "bg-white/95 backdrop-blur-xl border-[#ece8e2] shadow-[0_1px_0_rgba(0,0,0,0.05)]"
-        : "bg-transparent border-transparent"
-        }`}
+      className="fixed top-0 left-0 right-0 z-[90] flex items-center justify-between px-6 sm:px-10 h-16 bg-white/95 backdrop-blur-xl border-b border-[#ece8e2] shadow-[0_1px_0_rgba(0,0,0,0.05)]"
+      style={{ height: "4.5rem" }}
     >
       <a
         href="#top"
-        className={`font-display text-3xl italic tracking-[0.16em] uppercase font-[600] transition-colors duration-300 ${scrolled ? "text-black" : "text-white"
-          }`}
+        className="font-display text-3xl italic tracking-[0.16em] uppercase font-[600] text-black transition-colors duration-300"
       >
         Fermor
       </a>
@@ -136,7 +117,7 @@ function Nav() {
           <a
             key={link.label}
             href={link.href}
-            className={`group inline-flex items-center gap-2 text-sm font-[500] tracking-[0.12em] uppercase ${navText}`}
+            className="group inline-flex items-center gap-2 text-sm font-[500] tracking-[0.12em] uppercase text-neutral-700 hover:text-black"
           >
             <span className="font-mono text-[10px] text-neutral-400">{String(i + 1).padStart(2, "0")}</span>
             {link.label}
@@ -151,10 +132,7 @@ function Nav() {
       <div className="hidden md:block">
         <a
           href="#waitlist"
-          className={`text-sm font-[600] tracking-[0.08em] uppercase px-5 py-2.5 border transition-all duration-300 ${scrolled
-            ? "border-black text-black hover:bg-black hover:text-white"
-            : "border-white text-white hover:bg-white hover:text-black"
-            }`}
+          className="text-sm font-[600] tracking-[0.08em] uppercase px-5 py-2.5 border transition-all duration-300 border-black text-black hover:bg-black hover:text-white"
         >
           Start today
         </a>
@@ -162,7 +140,7 @@ function Nav() {
 
       {/* mobile trigger */}
       <button
-        className={`md:hidden p-1 transition-colors duration-300 ${scrolled ? "text-black" : "text-white"}`}
+        className="md:hidden p-1 text-black"
         onClick={() => setMenuOpen((v) => !v)}
         aria-label="Toggle menu"
       >
@@ -181,7 +159,8 @@ function Nav() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
             transition={{ duration: 0.25, ease: SNAP }}
-            className="absolute top-16 left-0 right-0 border-b border-[#0a0a0a] bg-[#0a0a0a] text-white px-6 py-6 flex flex-col gap-1 shadow-2xl"
+            className="absolute left-0 right-0 border-b border-[#0a0a0a] bg-[#0a0a0a] text-white px-6 py-6 flex flex-col gap-1 shadow-2xl"
+            style={{ top: "4.5rem" }}
           >
             <p className="text-[10px] font-mono text-neutral-400 tracking-widest mb-5">
               NAVIGATION — FERMOR
@@ -280,19 +259,8 @@ function Hero() {
       </motion.div>
 
       {/* content */}
-      <motion.div className="relative z-10 w-full px-6 sm:px-10 pb-16 sm:pb-20" style={{ y: txtOff }}>
+      <motion.div className="relative z-10 w-full px-6 sm:px-10 pt-24 sm:pt-28 pb-16 sm:pb-20" style={{ y: txtOff }}>
         <div className="max-w-7xl mx-auto">
-          <motion.p
-            variants={fadeUp}
-            initial="hidden"
-            animate="visible"
-            custom={0}
-            className="flex items-center gap-3 text-white/65 text-sm md:text-base tracking-[0.2em] uppercase"
-          >
-            <span className="w-10 h-px bg-[#e34b2f]" />
-            Fermor — new
-          </motion.p>
-
           <div className="overflow-hidden">
             <motion.h1
               variants={wipeUp}
