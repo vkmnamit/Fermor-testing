@@ -9,7 +9,7 @@ import {
 } from "framer-motion";
 
 // ─── local images from src/public ────────────────────────────────────────────
-import heroImg2 from "@/public/hero2.jpeg";
+import heroImg from "@/public/hero.jpg";
 import notebookImg from "@/public/notebook.jpg";
 import writingImg from "@/public/writing.jpg";
 import morningImg from "@/public/morning.jpg";
@@ -19,7 +19,7 @@ const EASE = [0.16, 1, 0.3, 1] as [number, number, number, number];
 const SNAP = [0.25, 0.1, 0.25, 1] as [number, number, number, number];
 
 const IMG = {
-  hero: heroImg2,
+  hero: heroImg,
   notebook: notebookImg,
   writing: writingImg,
   morning: morningImg,
@@ -273,7 +273,7 @@ function Hero() {
     <section id="top" ref={ref} className="relative h-screen min-h-[720px] w-full overflow-hidden">
       {/* parallax image — moves slower than the text */}
       <motion.div className="absolute inset-0 -top-[5%] h-[114%]" style={{ y: imgOff }}>
-        <img src={IMG.hero} alt="" className="w-full h-full object-cover object-center" />
+        <img src={IMG.hero} alt="" className="w-full h-full object-cover object-[60%_20%]" />
         {/* minimal flat overlays for legibility — kept away from pure gradients */}
         <div className="absolute inset-0 bg-black/20" />
         <div className="absolute inset-x-0 bottom-0 bg-black/70 h-1/2" />
@@ -290,7 +290,7 @@ function Hero() {
             className="flex items-center gap-3 text-white/65 text-sm md:text-base tracking-[0.2em] uppercase"
           >
             <span className="w-10 h-px bg-[#e34b2f]" />
-            Personal finance, editorial
+            Fermor — new
           </motion.p>
 
           <div className="overflow-hidden">
