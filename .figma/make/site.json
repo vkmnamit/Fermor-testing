@@ -1,0 +1,10 @@
+{
+  "description": "Fermor simplifies financial management by providing users with a clear and intuitive platform to understand and grow their finances effectively.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
